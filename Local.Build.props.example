@@ -1,0 +1,7 @@
+<Project>
+  <PropertyGroup>
+    <ValheimPath>C:/Games/Steam/steamapps/common/Valheim</ValheimPath>
+    <!-- Omit this property when BepInEx is installed inside ValheimPath. -->
+    <BepInExCorePath>C:/Path/To/ValheimModProfile/BepInEx/core</BepInExCorePath>
+  </PropertyGroup>
+</Project>

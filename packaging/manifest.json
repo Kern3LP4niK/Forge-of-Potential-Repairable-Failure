@@ -1,0 +1,7 @@
+{
+  "name": "Forge_of_Potential_Repairable_Failure",
+  "version_number": "0.2.2",
+  "website_url": "https://github.com/Kern3LP4niK/Forge-of-Potential-Repairable-Failure",
+  "description": "Keep your gear when a Forge of Potential refinement fails. Repair it, try again with bad-luck protection, and promote or convert surplus idols. Optional refinement cap and glow toggle.",
+  "dependencies": ["denikson-BepInExPack_Valheim-5.4.2360"]
+}

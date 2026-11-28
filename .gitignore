@@ -1,0 +1,24 @@
+# Local game/tool locations and build products
+Local.Build.props
+**/bin/
+**/obj/
+dist/
+.cache/
+.dotnet/
+.build/
+
+# IDE state
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Never track copied game/loader libraries or secrets
+*.dll
+*.pdb
+*.zip
+.env
+.env.*
+!.env.example
+*.pem
+*.key

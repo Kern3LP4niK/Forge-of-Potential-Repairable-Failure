@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/ForgeOfPotentialRepair/ForgeOfPotentialRepair.csproj" />
+  <Project Path="tests/ForgeOfPotentialRepair.Tests/ForgeOfPotentialRepair.Tests.csproj" />
+</Solution>

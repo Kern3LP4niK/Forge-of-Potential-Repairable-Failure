@@ -1,0 +1,70 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../Local.Build.props" Condition="Exists('../../Local.Build.props')" />
+
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>ForgeOfPotentialRepair</AssemblyName>
+    <RootNamespace>ForgeOfPotentialRepair</RootNamespace>
+    <Version>0.2.2</Version>
+    <Product>Forge of Potential – Repairable Failure</Product>
+    <Description>Repairable gear failures, bad-luck protection, and idol exchanges for Valheim's Forge of Potential.</Description>
+    <Deterministic>true</Deterministic>
+    <NuGetAudit>false</NuGetAudit>
+    <GameManagedPath Condition="'$(GameManagedPath)' == '' and '$(ValheimPath)' != ''">$(ValheimPath)/valheim_Data/Managed</GameManagedPath>
+    <BepInExCorePath Condition="'$(BepInExCorePath)' == '' and '$(ValheimPath)' != ''">$(ValheimPath)/BepInEx/core</BepInExCorePath>
+  </PropertyGroup>
+
+  <!-- Reference the user's installation; never distribute game or loader assemblies. -->
+  <ItemGroup>
+    <Reference Include="assembly_valheim">
+      <HintPath>$(GameManagedPath)/assembly_valheim.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="assembly_utils">
+      <HintPath>$(GameManagedPath)/assembly_utils.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="assembly_guiutils">
+      <HintPath>$(GameManagedPath)/assembly_guiutils.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(GameManagedPath)/UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(GameManagedPath)/UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UI">
+      <HintPath>$(GameManagedPath)/UnityEngine.UI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UIModule">
+      <HintPath>$(GameManagedPath)/UnityEngine.UIModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Unity.TextMeshPro">
+      <HintPath>$(GameManagedPath)/Unity.TextMeshPro.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="BepInEx">
+      <HintPath>$(BepInExCorePath)/BepInEx.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(BepInExCorePath)/0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="ValidateLocalReferences" BeforeTargets="ResolveReferences">
+    <Error Condition="'$(GameManagedPath)' == ''" Text="Set ValheimPath in Local.Build.props (copy Local.Build.props.example), or pass -p:ValheimPath=PATH." />
+    <Error Condition="!Exists('$(GameManagedPath)/assembly_valheim.dll')" Text="Valheim's assembly_valheim.dll was not found in $(GameManagedPath). Set ValheimPath or GameManagedPath to the installed game." />
+    <Error Condition="!Exists('$(BepInExCorePath)/BepInEx.dll') or !Exists('$(BepInExCorePath)/0Harmony.dll')" Text="BepInEx 5 and Harmony were not found in $(BepInExCorePath). Set BepInExCorePath to your existing BepInEx/core directory (including a mod-manager profile)." />
+  </Target>
+</Project>
